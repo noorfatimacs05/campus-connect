@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Frost Bento design tokens (see docs/DESIGN.md) ---------- */
+:root {
+  --bg: #f3f4f8;
+  --surface: #ffffff;
+  --surface-2: rgb(255 255 255 / 0.6);
+  --surface-3: rgb(18 19 42 / 0.05);
+  --ink: #12132a;
+  --ink-2: #3a3c55;
+  --muted: #6b6e86;
+  --faint: #9a9db3;
+  --line: rgb(18 19 42 / 0.075);
+  --line-strong: rgb(18 19 42 / 0.14);
+  --accent: #5b4bff;
+  --accent-2: #2f7bff;
+  --accent-ink: #4433e0;
+  --accent-soft: rgb(91 75 255 / 0.1);
+  --pop: #d6ff5c;
+  --pop-ink: #1b2400;
+  --success: #12a150;
+  --success-soft: rgb(18 161 80 / 0.11);
+  --danger: #e5484d;
+  --danger-soft: rgb(229 72 77 / 0.1);
+  --warning: #b87008;
+  --warning-soft: rgb(245 165 36 / 0.16);
+  --ring: rgb(91 75 255 / 0.3);
+
+  /* Glass */
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.84);
+  --glass-rim: rgb(255 255 255 / 0.8);
+  --glass-edge: rgb(18 19 42 / 0.06);
+  --glass-hi: rgb(255 255 255 / 0.9);
+  --shadow-card: 0 0 #0000;
+  --shadow-pop: 0 0 #0000;
+  --grad-brand: linear-gradient(135deg, #6a5cff 0%, #4f5bff 45%, #2f7bff 100%);
+
+  /* Mesh backdrop blobs */
+  --mesh-1: #dcd2ff;
+  --mesh-2: #cfe6ff;
+  --mesh-3: #ffd9ea;
+  --mesh-4: #d4f6e7;
+  --mesh-5: #fff1d6;
+  --mesh-sheen: rgb(255 255 255 / 0.55);
+  --grain-opacity: 0.05;
+
+  /* Club pastels: bg / fg pairs (translucent so they sit on glass) */
+  --c-lavender: rgb(124 104 255 / 0.14); --c-lavender-fg: #4a3bd6;
+  --c-mint: rgb(22 190 120 / 0.14); --c-mint-fg: #0f7a49;
+  --c-pink: rgb(255 80 150 / 0.13); --c-pink-fg: #be2f68;
+  --c-sky: rgb(40 140 255 / 0.13); --c-sky-fg: #1b63ad;
+  --c-yellow: rgb(255 190 20 / 0.2); --c-yellow-fg: #855900;
+  --c-peach: rgb(255 120 60 / 0.15); --c-peach-fg: #b5441a;
+}
+
+.dark {
+  --bg: #0a0b12;
+  --surface: #161827;
+  --surface-2: rgb(255 255 255 / 0.04);
+  --surface-3: rgb(255 255 255 / 0.07);
+  --ink: #f2f3fa;
+  --ink-2: #c6c8da;
+  --muted: #9093aa;
+  --faint: #5f627a;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --accent: #8073ff;
+  --accent-2: #4f95ff;
+  --accent-ink: #b0a8ff;
+  --accent-soft: rgb(128 115 255 / 0.16);
+  --pop: #d6ff5c;
+  --pop-ink: #1b2400;
+  --success: #3dd68c;
+  --success-soft: rgb(61 214 140 / 0.13);
+  --danger: #ff6369;
+  --danger-soft: rgb(255 99 105 / 0.13);
+  --warning: #f5b544;
+  --warning-soft: rgb(245 181 68 / 0.14);
+  --ring: rgb(128 115 255 / 0.4);
+
+  --glass: rgb(24 26 42 / 0.55);
+  --glass-strong: rgb(22 24 39 / 0.86);
+  --glass-rim: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(0 0 0 / 0.3);
+  --glass-hi: rgb(255 255 255 / 0.06);
+  --shadow-card: 0 0 #0000;
+  --shadow-pop: 0 0 #0000;
+  --grad-brand: linear-gradient(135deg, #7a6dff 0%, #5a66ff 45%, #3a86ff 100%);
+
+  --mesh-1: #2a1f6e;
+  --mesh-2: #0f2f5c;
+  --mesh-3: #42173a;
+  --mesh-4: #0e3a2e;
+  --mesh-5: #1a1640;
+  --mesh-sheen: rgb(140 120 255 / 0.06);
+  --grain-opacity: 0.07;
+
+  --c-lavender: rgb(140 125 255 / 0.17); --c-lavender-fg: #b8afff;
+  --c-mint: rgb(60 220 150 / 0.14); --c-mint-fg: #73e3ab;
+  --c-pink: rgb(255 100 170 / 0.15); --c-pink-fg: #ff92c0;
+  --c-sky: rgb(80 160 255 / 0.15); --c-sky-fg: #8cc4ff;
+  --c-yellow: rgb(255 205 70 / 0.14); --c-yellow-fg: #f5d062;
+  --c-peach: rgb(255 140 80 / 0.15); --c-peach-fg: #ffb284;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --animate-fade-up: fade-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-tap-highlight-color: transparent; }
+  html.dark { color-scheme: dark; }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  /* Fixed iridescent mesh backdrop: the colour that glass panels frost over. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      conic-gradient(from 210deg at 62% 38%, transparent 0deg, var(--mesh-sheen) 40deg, transparent 110deg),
+      radial-gradient(48% 42% at 6% 2%, var(--mesh-1) 0%, transparent 72%),
+      radial-gradient(42% 40% at 98% 6%, var(--mesh-2) 0%, transparent 72%),
+      radial-gradient(46% 44% at 90% 98%, var(--mesh-3) 0%, transparent 72%),
+      radial-gradient(40% 38% at 14% 96%, var(--mesh-4) 0%, transparent 72%),
+      radial-gradient(30% 28% at 52% 50%, var(--mesh-5) 0%, transparent 75%),
+      var(--bg);
+  }
+  /* Fine film grain over the mesh (the "grainy gradient" look). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .font-display { letter-spacing: -0.03em; }
+  ::selection { background: var(--accent); color: white; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  input, textarea, select { font: inherit; }
+}
+
+@layer components {
+  /* Frosted glass panel: bright rim + inner top highlight, almost no shadow. */
+  .card, .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid var(--glass-rim);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 0.5px var(--glass-edge), var(--shadow-card);
+  }
+  .glass { border-radius: inherit; }
+  .glass-strong {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-rim);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 0.5px var(--glass-edge), var(--shadow-pop);
+  }
+  .glass-btn {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 1px var(--line);
+  }
+  /* Decorative crisp gradient orbs that sit BEHIND a glass card so the frost shows real colour. */
+  .orb { position: absolute; border-radius: 9999px; pointer-events: none; z-index: -1; }
+  .orb-violet { background: radial-gradient(circle at 30% 30%, #b8a6ff, #6a5cff 70%); }
+  .orb-blue { background: radial-gradient(circle at 30% 30%, #a8d4ff, #2f7bff 72%); }
+  .orb-pink { background: radial-gradient(circle at 30% 30%, #ffd0e6, #ff6fae 72%); }
+  .orb-lime { background: radial-gradient(circle at 30% 30%, #f1ffc2, #b9ec2a 75%); }
+  .orb-peach { background: radial-gradient(circle at 30% 30%, #ffe1c8, #ff9a5c 75%); }
+  .orb-mint { background: radial-gradient(circle at 30% 30%, #d6fbe9, #2fd08a 75%); }
+  .dark .orb { opacity: 0.55; }
+  /* Ticket card: notches cut out at the stub edge (--stub = stub width). */
+  .ticket {
+    --stub: 108px;
+    -webkit-mask: radial-gradient(circle 11px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 11px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 11px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .card-hover { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s, background 0.2s; }
+  .card-hover:hover { background: var(--glass-strong); }
+  .tile-brand {
+    background: var(--grad-brand);
+    color: white;
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .tile-pop {
+    background: var(--pop);
+    color: var(--pop-ink);
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .text-gradient {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .field {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.925rem;
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .field::placeholder { color: var(--faint); }
+  .field:hover { border-color: var(--line-strong); }
+  .field:focus { outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-3) 0%, var(--surface-2) 50%, var(--surface-3) 100%);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 12px;
+  }
+  .prose-body { white-space: pre-wrap; word-break: break-word; line-height: 1.68; }
+  .prose-body a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .bg-dots {
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .label-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Custom icon accent: brand gradient by default, plain colour on coloured surfaces. */
+.cc-accent { fill: var(--icon-accent, url(#cc-icon-grad)); }
+.tile-brand, .tile-pop, [class*="grad-brand"] { --icon-accent: currentColor; }
+.dark #cc-icon-grad stop:first-child { stop-color: #9d8cff; }
+.dark #cc-icon-grad stop:last-child { stop-color: #5aa8ff; }

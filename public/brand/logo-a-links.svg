@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Campus Connect">
+  <rect width="48" height="48" rx="14" fill="#e8efff"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <circle cx="18.5" cy="24" r="8.5" stroke="#5b4bff"/>
+    <circle cx="29.5" cy="24" r="8.5" stroke="#2f7bff"/>
+    <path d="M21.4 16.01A8.5 8.5 0 0 1 26.49 21.09" stroke="#e8efff" stroke-width="8" stroke-linecap="butt"/>
+    <path d="M21.4 16.01A8.5 8.5 0 0 1 26.49 21.09" stroke="#5b4bff"/>
+  </g>
+</svg>

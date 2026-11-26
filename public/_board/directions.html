@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Unbounded:wght@600;800&family=Archivo+Black&family=Space+Mono:wght@400;700&family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#111; --muted:#6b6b76; --line:#e7e7ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
+  header.top { max-width:1200px; margin:0 auto; padding:40px 16px 8px; }
+  header.top h1 { font:700 40px/1.05 Inter; letter-spacing:-.03em; margin:0; }
+  header.top p { color:var(--muted); max-width:720px; margin:12px 0 0; }
+  section.dir { max-width:1200px; margin:36px auto; padding:0 16px; }
+  .head { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 24px; justify-content:space-between; margin-bottom:16px; }
+  .tag { display:inline-block; font:600 12px Inter; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .head h2 { margin:4px 0 0; font:700 30px/1.1 Inter; letter-spacing:-.02em; }
+  .head p { margin:6px 0 0; color:var(--muted); max-width:620px; }
+  .swatches { display:flex; gap:6px; }
+  .swatches span { width:34px; height:34px; border-radius:10px; border:1px solid rgba(0,0,0,.08); }
+  .meta { font-size:13px; color:var(--muted); margin-top:8px; }
+  .grid { display:grid; grid-template-columns: 1.15fr 1fr; gap:16px; }
+  .pins { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .pins img { width:100%; height:190px; object-fit:cover; object-position:top; border-radius:12px; display:block; background:#f2f2f4; }
+  .stage { border-radius:24px; padding:22px; min-height:396px; display:flex; flex-direction:column; gap:12px; overflow:hidden; position:relative; }
+  @media (max-width: 860px) { .grid { grid-template-columns:1fr; } .pins img { height:140px; } }
+
+  /* ---------- A: Midnight Glow ---------- */
+  .a { background:#07070b; color:#ececf1; font-family:Geist, Inter, sans-serif; }
+  .a::before { content:""; position:absolute; width:420px; height:420px; right:-120px; top:-160px; border-radius:50%; background:radial-gradient(circle,#7c5cff 0%,transparent 65%); opacity:.55; filter:blur(10px); }
+  .a .bar { display:flex; gap:8px; position:relative; }
+  .a .chip { font:500 12px 'Geist Mono'; padding:5px 10px; border-radius:999px; border:1px solid #26263a; color:#a6a6c0; }
+  .a .chip.on { background:#16162a; color:#fff; border-color:#4b3dff; box-shadow:0 0 0 1px #4b3dff inset, 0 0 18px -4px #7c5cff; }
+  .a .card { position:relative; background:linear-gradient(180deg,#121220,#0d0d16); border:1px solid #23233a; border-radius:18px; padding:16px; }
+  .a .card .who { display:flex; align-items:center; gap:10px; font-size:13px; color:#9b9bb4; }
+  .a .av { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#7c5cff,#22d3ee); }
+  .a h3 { margin:10px 0 6px; font:600 19px/1.3 Geist; color:#fff; letter-spacing:-.01em; }
+  .a .body { color:#a9a9c2; font-size:14px; margin:0; }
+  .a .actions { display:flex; gap:8px; margin-top:14px; font:500 12px 'Geist Mono'; }
+  .a .actions span { padding:6px 10px; border-radius:10px; background:#161625; border:1px solid #24243a; color:#c9c9dd; }
+  .a .actions .up { color:#b6ff4d; border-color:#2f3d16; background:#121a0a; }
+  .a .mini { display:grid; grid-template-columns:1fr 1fr; gap:12px; position:relative; }
+  .a .mini div { border:1px solid #23233a; border-radius:16px; padding:14px; background:#0e0e18; }
+  .a .mini b { display:block; font:700 26px Geist; color:#fff; }
+  .a .mini small { color:#8b8ba6; font-family:'Geist Mono'; font-size:11px; }
+
+  /* ---------- B: Pop Bento ---------- */
+  .b { background:#f3efff; color:#141218; font-family:Inter, sans-serif; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:min-content; }
+  .b .t { grid-column:1 / -1; background:#6d4aff; color:#fff; border-radius:22px; padding:18px; }
+  .b .t small { opacity:.8; font-weight:600; }
+  .b .t h3 { font:800 26px/1.05 Unbounded; margin:6px 0 0; letter-spacing:-.02em; }
+  .b .tile { border-radius:22px; padding:16px; font-weight:600; }
+  .b .y { background:#ffd43b; } .b .p { background:#ff7eb3; color:#2a0714; } .b .g { background:#36d6a5; color:#062a1f; } .b .k { background:#141218; color:#fff; }
+  .b .tile big { display:block; font:800 30px Unbounded; letter-spacing:-.02em; }
+  .b .post { grid-column:1 / -1; background:#fff; border-radius:22px; padding:16px; border:2px solid #141218; }
+  .b .post h4 { margin:6px 0; font:700 18px/1.3 Inter; }
+  .b .pill { display:inline-block; padding:4px 10px; border-radius:999px; background:#ffd43b; font-size:12px; font-weight:700; }
+
+  /* ---------- C: Neo-brutal Zine ---------- */
+  .c { background:#fffbea; color:#000; font-family:'Space Mono', monospace; }
+  .c .mast { display:flex; justify-content:space-between; align-items:center; border:3px solid #000; background:#ffe600; padding:10px 14px; border-radius:14px; box-shadow:5px 5px 0 #000; font-weight:700; }
+  .c h3 { font:400 44px/0.95 'Archivo Black'; letter-spacing:-.02em; margin:8px 0 2px; text-transform:uppercase; }
+  .c .card { border:3px solid #000; border-radius:16px; background:#fff; padding:14px; box-shadow:6px 6px 0 #000; }
+  .c .card h4 { margin:6px 0; font:400 20px/1.2 'Archivo Black'; }
+  .c .row { display:flex; gap:8px; margin-top:10px; }
+  .c .btn { border:3px solid #000; border-radius:12px; padding:6px 12px; font-weight:700; box-shadow:3px 3px 0 #000; }
+  .c .btn.r { background:#ff4d2e; color:#fff; } .c .btn.b { background:#4d7cff; color:#fff; } .c .btn.g { background:#b6ff4d; }
+
+  /* ---------- D: Soft Glass ---------- */
+  .d { background:radial-gradient(60% 70% at 15% 10%,#c9b8ff 0%,transparent 60%), radial-gradient(50% 60% at 90% 20%,#ffc6e0 0%,transparent 60%), radial-gradient(60% 70% at 60% 100%,#b8e1ff 0%,transparent 60%), #f4f2ff; color:#16162a; font-family:Manrope, sans-serif; }
+  .d .glass { background:rgba(255,255,255,.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.8); border-radius:22px; padding:16px; }
+  .d h3 { margin:0; font:800 28px/1.1 Manrope; letter-spacing:-.03em; }
+  .d .who { display:flex; gap:10px; align-items:center; font-size:13px; color:#55557a; font-weight:600; }
+  .d .av { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#a48bff,#ff9ccf); }
+  .d h4 { margin:10px 0 6px; font:700 18px/1.3 Manrope; }
+  .d .row { display:flex; gap:8px; }
+  .d .row span { background:rgba(255,255,255,.7); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; }
+  .d .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .d .two b { font:800 24px Manrope; display:block; }
+  footer { max-width:1200px; margin:48px auto 64px; padding:0 16px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="tag">Campus Connect · design directions</span>
+  <h1>Pick a direction</h1>
+  <p>Each direction pairs real Pinterest references (left) with a quick mock of a Campus Connect home/post in that style (right). The layout and UX stay the same — Reddit-style feed, club sidebar, bento home. Only the visual language changes.</p>
+</header>
+
+<section class="dir">
+  <div class="head">
+    <div>
+      <span class="tag">Direction A</span>
+      <h2>Midnight Glow</h2>
+      <p>Dark, techy and premium — like a dev tool made for CS students. Near-black canvas, glowing violet/cyan gradients, mono details, lime for upvotes.</p>
+      <div class="meta">Type: Geist + Geist Mono · Feel: Linear, Vercel, Raycast</div>
+    </div>
+    <div class="swatches"><span style="background:#07070b"></span><span style="background:#121220"></span><span style="background:#7c5cff"></span><span style="background:#22d3ee"></span><span style="background:#b6ff4d"></span></div>
+  </div>
+  <div class="grid">
+    <div class="pins">
+      <img src="https://i.pinimg.com/736x/e0/b3/86/e0b386dc50cb826fe5832266e4b11550.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/94/66/69/946669dbd6cbd2dcae55023168d8592e.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/e4/cb/83/e4cb83f0b6914ae5eaa34b751a210103.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/5e/99/06/5e990641dc2a429d2be36f2d8ed37476.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/e4/ae/b4/e4aeb4743413b2e7eb128f2c2f477260.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/a6/18/7a/a6187a287be2eabc1354edd7f792e7ae.jpg" alt="ref" />
+    </div>
+    <div class="stage a">
+      <div class="bar"><span class="chip on">hot</span><span class="chip">new</span><span class="chip">top</span><span class="chip">c/coding-club</span></div>
+      <div class="mini"><div><small>EVENTS THIS WEEK</small><b>3</b></div><div><small>NEXT · DEC 04</small><b style="font-size:16px;margin-top:6px">Speed Programming</b></div></div>
+      <div class="card">
+        <div class="who"><span class="av"></span> Coding Club · Ayesha K. · 2h</div>
+        <h3>Who's up for a DSA grind session before midterms?</h3>
+        <p class="body">2-hour session in Lab 2 this Thursday — graphs + DP from past papers.</p>
+        <div class="actions"><span class="up">▲ 48</span><span>16 replies</span><span>save</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <div class="head">
+    <div>
+      <span class="tag">Direction B</span>
+      <h2>Pop Bento</h2>
+      <p>Loud, joyful and colorful. Saturated blocks in a bento grid, chunky rounded display type, bold outlines on posts. Feels like campus life, not a dashboard.</p>
+      <div class="meta">Type: Unbounded + Inter · Feel: Gen-Z apps, Notion stickers, Duolingo energy</div>
+    </div>
+    <div class="swatches"><span style="background:#6d4aff"></span><span style="background:#ffd43b"></span><span style="background:#ff7eb3"></span><span style="background:#36d6a5"></span><span style="background:#141218"></span></div>
+  </div>
+  <div class="grid">
+    <div class="pins">
+      <img src="https://i.pinimg.com/736x/e5/f1/d8/e5f1d8470cf80388548e5f8826919284.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/9b/da/0f/9bda0f6a7cf125ae0925d7c406deb8e8.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/f3/e4/78/f3e47897e2df7280e32133f454ce7632.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/b4/a0/0b/b4a00bf2464e610b6d0d0c310080ee39.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/c8/ed/b6/c8edb63cbd5ca6e09d6c1da34a68362b.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/3e/55/d1/3e55d1ca5f0adb9deccf278ce3ebf110.jpg" alt="ref" />
+    </div>
+    <div class="stage b" style="gap:12px">
+      <div class="t"><small>Good evening</small><h3>Hey Ayesha 👋</h3></div>
+      <div class="tile y"><big>04</big>DEC · Speed Programming</div>
+      <div class="tile p"><big>3</big>clubs joined</div>
+      <div class="post"><span class="pill">Coding Club</span><h4>Who's up for a DSA grind session before midterms?</h4><span style="font-size:13px;font-weight:600">▲ 48 · 💬 16 · 🔖 Save</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <div class="head">
+    <div>
+      <span class="tag">Direction C</span>
+      <h2>Neo-brutal Zine</h2>
+      <p>Bold, opinionated and unforgettable. Thick black outlines, hard offset shadows, poster-sized headlines, a yellow/red/blue/lime palette. Very hackathon, very student.</p>
+      <div class="meta">Type: Archivo Black + Space Mono · Feel: Gumroad, indie zines, poster design</div>
+    </div>
+    <div class="swatches"><span style="background:#ffe600"></span><span style="background:#000"></span><span style="background:#ff4d2e"></span><span style="background:#4d7cff"></span><span style="background:#b6ff4d"></span></div>
+  </div>
+  <div class="grid">
+    <div class="pins">
+      <img src="https://i.pinimg.com/736x/e3/90/39/e39039ed0bae10eb5bc01f8c93a001e1.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/f2/56/82/f25682ca614ddc41dccb0eedc604857e.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/83/37/03/8337033fa43dfcc9fff7a3c92a720522.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/b2/70/ac/b270ac296733ba0f1ee87b6e080ade9b.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/99/03/46/99034683c414cdc183595606675814aa.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/eb/28/b8/eb28b847a36b7969d2b96692474158a7.jpg" alt="ref" />
+    </div>
+    <div class="stage c">
+      <div class="mast"><span>CAMPUS/CONNECT</span><span>CS DEPT ★</span></div>
+      <h3>What's<br />happening</h3>
+      <div class="card">
+        <span style="font-weight:700">c/coding-club — 2h</span>
+        <h4>Who's up for a DSA grind session before midterms?</h4>
+        <div class="row"><span class="btn g">▲ 48</span><span class="btn b">16 replies</span><span class="btn r">Save</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <div class="head">
+    <div>
+      <span class="tag">Direction D</span>
+      <h2>Soft Glass</h2>
+      <p>Calm, airy and modern. A soft lilac/pink/sky mesh gradient behind frosted-glass panels, rounded friendly type. Premium iOS feel without being loud.</p>
+      <div class="meta">Type: Manrope · Feel: iOS, visionOS, Arc browser</div>
+    </div>
+    <div class="swatches"><span style="background:#c9b8ff"></span><span style="background:#ffc6e0"></span><span style="background:#b8e1ff"></span><span style="background:rgba(255,255,255,.7)"></span><span style="background:#16162a"></span></div>
+  </div>
+  <div class="grid">
+    <div class="pins">
+      <img src="https://i.pinimg.com/736x/b2/d6/cd/b2d6cd7356dc61c22750f793c1f65874.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/a3/40/f3/a340f31607617d6a6b51d0375a31a5ec.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/23/3b/bb/233bbb6fb5ecf94d9c9bc81572994726.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/6c/9a/5d/6c9a5d3fdd04affe51a89590882690b9.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/05/05/ac/0505ac1bf81ce035d49319e2f054a9ac.jpg" alt="ref" />
+      <img src="https://i.pinimg.com/736x/fe/b1/a4/feb1a44ad11823a90654dd0b025ef212.jpg" alt="ref" />
+    </div>
+    <div class="stage d">
+      <h3>Good evening, Ayesha</h3>
+      <div class="two"><div class="glass"><small>Next up</small><b>Dec 04</b>Speed Programming</div><div class="glass"><small>Your clubs</small><b>3</b>2 new posts</div></div>
+      <div class="glass">
+        <div class="who"><span class="av"></span> Coding Club · Ayesha K. · 2h</div>
+        <h4>Who's up for a DSA grind session before midterms?</h4>
+        <div class="row"><span>▲ 48</span><span>💬 16</span><span>🔖 Save</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>References: Pinterest searches across general web design, dark UI, bento, glassmorphism, neo-brutalism and editorial typography. Layout patterns (feed, sidebar, threads) come from social/community apps.</footer>
+</body>
+</html>

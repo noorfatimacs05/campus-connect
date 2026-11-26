@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Campus Connect">
+  <rect width="48" height="48" rx="14" fill="#111114"/>
+  <path d="M33.19 14.81A13 13 0 1 0 33.19 33.19" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="33.19" cy="14.81" r="3.6" fill="#ff8fbc"/>
+  <circle cx="19.03" cy="11.99" r="3.6" fill="#f5cf5c"/>
+  <circle cx="11" cy="24" r="3.6" fill="#b3aaff"/>
+  <circle cx="19.03" cy="36.01" r="3.6" fill="#80bfff"/>
+  <circle cx="33.19" cy="33.19" r="3.6" fill="#6ee2a5"/>
+  <circle cx="27" cy="24" r="2.6" fill="#ffffff"/>
+</svg>
