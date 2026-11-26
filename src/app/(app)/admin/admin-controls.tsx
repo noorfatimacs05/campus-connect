@@ -120,33 +120,54 @@ export function RemoveModerator({ clubId, userId, name, clubName }: { clubId: st
   );
 }
 
-/** Head CR, Head GR and HOD share the same admin access; this sets which title a user holds. */
-export function RoleMenu({ userId, role, title, isSelf }: { userId: string; role: "student" | "admin"; title: string | null; isSelf: boolean }) {
+/**
+ * Head CR, Head GR and HOD share the same admin access; this sets which title a user holds.
+ * Granting or revoking access asks first; switching between admin titles doesn't, since access is unchanged.
+ */
+export function RoleMenu({ userId, name, role, title, isSelf }: { userId: string; name: string; role: "student" | "admin"; title: string | null; isSelf: boolean }) {
   const { pending, run } = useRun();
+  const [confirm, setConfirm] = useState<{ kind: "grant"; title: string } | { kind: "revoke" } | null>(null);
+  const first = name.split(" ")[0];
+
   return (
-    <Dropdown>
-      <DropdownTrigger asChild>
-        <Button size="sm" variant={role === "admin" ? "soft" : "secondary"} disabled={pending || isSelf} title={isSelf ? "You can't change your own role" : undefined}>
-          {pending ? <Spinner /> : role === "admin" ? <Crown /> : null}
-          {role === "admin" ? title : "Student"}
-        </Button>
-      </DropdownTrigger>
-      <DropdownContent>
-        <DropdownLabel>Make admin as</DropdownLabel>
-        {ADMIN_TITLES.map((t) => (
-          <DropdownItem key={t} disabled={role === "admin" && title === t} onSelect={() => run(() => setUserRole(userId, "admin", t))}>
-            <Crown /> {t}
-          </DropdownItem>
-        ))}
-        {role === "admin" && (
-          <>
-            <DropdownSeparator />
-            <DropdownItem danger onSelect={() => run(() => setUserRole(userId, "student", null))}>
-              <UserMinus /> Revoke admin access
+    <>
+      <ConfirmDialog
+        open={!!confirm}
+        onOpenChange={(o) => !o && setConfirm(null)}
+        destructive={confirm?.kind === "revoke"}
+        title={confirm?.kind === "grant" ? `Make ${name} ${confirm.title}?` : `Revoke ${name}'s admin access?`}
+        description={
+          confirm?.kind === "grant"
+            ? `${first} will get full admin access: approving clubs, assigning moderators, publishing announcements and events, and changing roles.`
+            : `${first} goes back to a student account and loses access to the admin console.`
+        }
+        confirmLabel={confirm?.kind === "grant" ? "Make admin" : "Revoke access"}
+        onConfirm={() => confirm && run(() => (confirm.kind === "grant" ? setUserRole(userId, "admin", confirm.title) : setUserRole(userId, "student", null)))}
+      />
+      <Dropdown>
+        <DropdownTrigger asChild>
+          <Button size="sm" variant={role === "admin" ? "soft" : "secondary"} disabled={pending || isSelf} title={isSelf ? "You can't change your own role" : undefined}>
+            {pending ? <Spinner /> : role === "admin" ? <Crown /> : null}
+            {role === "admin" ? title : "Student"}
+          </Button>
+        </DropdownTrigger>
+        <DropdownContent>
+          <DropdownLabel>Make admin as</DropdownLabel>
+          {ADMIN_TITLES.map((t) => (
+            <DropdownItem key={t} disabled={role === "admin" && title === t} onSelect={() => (role === "admin" ? run(() => setUserRole(userId, "admin", t)) : setConfirm({ kind: "grant", title: t }))}>
+              <Crown /> {t}
             </DropdownItem>
-          </>
-        )}
-      </DropdownContent>
-    </Dropdown>
+          ))}
+          {role === "admin" && (
+            <>
+              <DropdownSeparator />
+              <DropdownItem danger onSelect={() => setConfirm({ kind: "revoke" })}>
+                <UserMinus /> Revoke admin access
+              </DropdownItem>
+            </>
+          )}
+        </DropdownContent>
+      </Dropdown>
+    </>
   );
 }

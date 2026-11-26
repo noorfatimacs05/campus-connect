@@ -186,7 +186,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                   <span className="block truncate text-sm font-semibold hover:underline">{u.full_name}{u.id === viewer.id && <span className="font-normal text-muted"> (you)</span>}</span>
                   <span className="block text-xs text-muted">{u.roll_number} · joined {formatDate(u.created_at)}</span>
                 </Link>
-                <RoleMenu userId={u.id} role={u.role} title={u.admin_title} isSelf={u.id === viewer.id} />
+                <RoleMenu userId={u.id} name={u.full_name} role={u.role} title={u.admin_title} isSelf={u.id === viewer.id} />
               </li>
             ))}
           </ul>

@@ -67,11 +67,14 @@ The tablet dock-overlap issue noted earlier could not be reproduced: forms clear
 
 ## Open items and recommendations
 
-1. **Granting admin access has no confirmation.** One click in the role menu makes someone an admin. A confirm dialog would prevent accidents.
-2. **Admin accounts appear in moderator suggestions.** Harmless, since admins can already moderate, but the list could be limited to students.
-3. **Email delivery.** Signup and reset emails come from Supabase's built-in mailer, which is rate-limited to a few per hour. A sending-only Resend key is in `.env.local`, but Resend needs a verified domain before it can email students, and the branded emails also need `SUPABASE_SERVICE_ROLE_KEY`.
-4. **Database schema isn't in the repo.** The tables, row-level security policies and triggers live only in Supabase. Adding them as migration files would help reviewers judge the backend.
-5. **Before shipping:** delete `public/_board/` (design scratch files) and change or remove the demo accounts.
+1. **Admin accounts appear in moderator suggestions.** Harmless, since admins can already moderate, but the list could be limited to students.
+2. **Email delivery.** Signup and reset emails come from Supabase's built-in mailer, which is rate-limited to a few per hour. A sending-only Resend key is in `.env.local`, but Resend needs a verified domain before it can email students, and the branded emails also need `SUPABASE_SERVICE_ROLE_KEY`.
+3. **Before shipping:** delete `public/_board/` (design scratch files) and change or remove the demo accounts.
+
+### Resolved after this pass
+
+- **Granting admin access had no confirmation.** Granting or revoking admin now asks first and spells out what the person gains or loses. Switching between HOD, Head CR and Head GR stays one click, since access doesn't change. Cancel, grant and revoke were all retested.
+- **The database schema wasn't in the repo.** The three migrations that built the live database are now in `supabase/migrations/`, with a guide in `supabase/README.md`. All 11 tables match the live project.
 
 ## Not covered
 
